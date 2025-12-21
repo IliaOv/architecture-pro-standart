@@ -1,0 +1,161 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.2.9">
+  <diagram name="Схема интеграции банк Стандарт" id="E2trQZMcFwlubM8B7Ovy">
+    <mxGraphModel dx="2234" dy="1130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=16;" value="КЛИЕНТ" vertex="1">
+          <mxGeometry height="220" width="210" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="client_channels" parent="client" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=8;fontSize=14;" value="Каналы взаимодействия:&#xa;• Отделение (лично)&#xa;• Интернет-банк&#xa;• Сайт (информация)" vertex="1">
+          <mxGeometry height="190" width="210" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="front" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=16;" value="СОТРУДНИК ФРОНТ-ОФИСА (Отделение)" vertex="1">
+          <mxGeometry height="180" width="380" x="430" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="front_systems" parent="front" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=8;fontSize=14;" value="Основные системы:&#xa;• АБС (рабочее место)&#xa;• Email" vertex="1">
+          <mxGeometry height="150" width="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="callcenter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=16;" value="ОПЕРАТОР КОЛЛ-ЦЕНТРА БАНКА" vertex="1">
+          <mxGeometry height="180" width="280" x="12.5" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cc_system" parent="callcenter" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=14;" value="&lt;b&gt;Система колл-центра&lt;/b&gt;&lt;br&gt;(CRM подрядчика)&lt;br&gt;Java/PostgreSQL" vertex="1">
+          <mxGeometry height="150" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="deposit_back" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=16;fillColor=#f8cecc;" value="СОТРУДНИК ДЕПОЗИТНОГО БЭК-ОФИСА" vertex="1">
+          <mxGeometry height="180" width="350" x="860" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="deposit_tools" parent="deposit_back" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=8;fontSize=14;fillColor=#f8cecc;" value="Основные инструменты:&#xa;• АБС&#xa;• Excel (ручной расчет)&#xa;• Email (ручной обмен)" vertex="1">
+          <mxGeometry height="150" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="credit_back" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=16;fillColor=#d5e8d4;" value="СОТРУДНИК КРЕДИТНОГО БЭК-ОФИСА" vertex="1">
+          <mxGeometry height="180" width="360" x="1250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="AR2zMd3VnTBCdLORd4L7-1" parent="credit_back" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=8;fontSize=14;" value="Основные системы:&#xa;• Кредитный конвейер (Camunda)&#xa;&#xa;• АБС" vertex="1">
+          <mxGeometry height="150" width="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="abs" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=14;" value="&lt;b&gt;АБС (Автоматизированная&lt;br&gt;Банковская Система)&lt;/b&gt;&lt;br&gt;Ядро банка&lt;br&gt;Delphi / Oracle" vertex="1">
+          <mxGeometry height="110" width="290" x="474" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="credit_pipeline" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=14;fillColor=#d5e8d4;" value="&lt;b&gt;Кредитный конвейер&lt;/b&gt;&lt;br&gt;BPM Camunda&lt;br&gt;Java / Oracle" vertex="1">
+          <mxGeometry height="100" width="250" x="494" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="scoring" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=14;fillColor=#d5e8d4;" value="&lt;b&gt;Система&lt;br&gt;кредитного скоринга&lt;/b&gt;&lt;br&gt;ML / Python&lt;br&gt;Flask / PostgreSQL" vertex="1">
+          <mxGeometry height="110" width="180" x="930" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="bki" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=14;fillColor=#fff2cc;" value="&lt;b&gt;БЮРО КРЕДИТНЫХ&lt;br&gt;ИСТОРИЙ (БКИ)&lt;/b&gt;&lt;br&gt;Внешний провайдер&lt;br&gt;REST API" vertex="1">
+          <mxGeometry height="110" width="180" x="1280" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="conn1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;" target="front" value="Заявка, запрос">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn2" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;" target="client" value="Договор, ответ">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="160" as="sourcePoint" />
+            <mxPoint x="145" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn3" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;" target="abs" value="Создание заявки&lt;br&gt;(Депозит/Кредит)">
+          <mxGeometry relative="1" x="0.0164" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="485" y="220" as="sourcePoint" />
+            <mxPoint x="490" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn4" edge="1" parent="1" source="abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;strokeColor=#FF0000;dashed=1;" target="deposit_back" value="Ручной обмен данными&lt;br&gt;через Email/Excel">
+          <mxGeometry relative="1" x="0.0015" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="540" y="320" as="sourcePoint" />
+            <mxPoint x="660" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn5" edge="1" parent="1" source="cc_system" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;" target="abs" value="Интеграция&lt;br&gt;(передача заявки)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225" y="430" as="sourcePoint" />
+            <mxPoint x="330" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;entryX=0.464;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="callcenter" value="Консультация,&lt;br&gt;предзаявка">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="260" as="sourcePoint" />
+            <mxPoint x="165" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn7" edge="1" parent="1" source="abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;strokeColor=#008000;" target="credit_pipeline" value="Для КРЕДИТОВ&lt;br&gt;Ежедневная выгрузка">
+          <mxGeometry relative="1" x="0.0909" y="21" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="454" y="450" as="sourcePoint" />
+            <mxPoint x="464" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn8" edge="1" parent="1" source="credit_pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;strokeColor=#008000;" target="scoring" value="REST API вызов&lt;br&gt;(в реальном времени)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn9" edge="1" parent="1" source="scoring" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;strokeColor=#008000;" target="bki" value="REST API&lt;br&gt;(онлайн-запрос)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="674" y="835" as="sourcePoint" />
+            <mxPoint x="744" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn10" edge="1" parent="1" source="credit_pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=14;endArrow=classic;endFill=1;strokeColor=#008000;" target="abs" value="Ежедневная выгрузка&lt;br&gt;решений и договоров">
+          <mxGeometry relative="1" x="-0.4545" y="-281" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="374" y="660" as="sourcePoint" />
+            <mxPoint x="374" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn11" edge="1" parent="1" source="credit_back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;dashed=1;" target="credit_pipeline" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="560" />
+            </Array>
+            <mxPoint x="800" y="410" as="sourcePoint" />
+            <mxPoint x="590" y="535" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=14;" value="&lt;b&gt;ЛЕГЕНДА&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="160" x="40" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="42.5" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="IT-система" vertex="1">
+          <mxGeometry height="20" width="100" x="77.5" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=12;fillColor=#f8cecc;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="40" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="Ручной процесс (Депозит)" vertex="1">
+          <mxGeometry height="20" width="120" x="75" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=12;fillColor=#d5e8d4;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="40" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="Автоматизированный процесс (Кредит)" vertex="1">
+          <mxGeometry height="20" width="140" x="75" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;endArrow=classic;endFill=1;strokeColor=#FF0000;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="47.5" y="770" as="sourcePoint" />
+            <mxPoint x="72.5" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend4_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="Ручное/проблемное взаимодействие" vertex="1">
+          <mxGeometry height="30" width="150" x="77.5" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="legend5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;endArrow=classic;endFill=1;strokeColor=#008000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="47.5" y="820" as="sourcePoint" />
+            <mxPoint x="72.5" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend5_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="Автоматизированная интеграция" vertex="1">
+          <mxGeometry height="30" width="140" x="77.5" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="AR2zMd3VnTBCdLORd4L7-2" parent="1" style="text;html=1;strokeColor=none;fillColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;whiteSpace=wrap;rounded=0;fontSize=12;" value="&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin: 16px 0px; background-color: rgb(255, 255, 255); color: rgb(15, 17, 21);&quot;&gt;&lt;b&gt;&lt;span style=&quot;color: light-dark(rgb(15, 17, 21), rgb(222, 223, 227)); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Roboto, Oxygen, Ubuntu, Cantarell, &amp;quot;Open Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 16px;&quot;&gt;О&lt;/span&gt;&lt;span style=&quot;background-color: transparent; font-size: 16px;&quot;&gt;&lt;font color=&quot;#0f1115&quot; face=&quot;quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif&quot;&gt;писание кредитного процесса, о&lt;/font&gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(15, 17, 21), rgb(222, 223, 227)); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Roboto, Oxygen, Ubuntu, Cantarell, &amp;quot;Open Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 16px; background-color: light-dark(rgb(255, 255, 255), rgb(18, 18, 18));&quot;&gt;сновные этапы:&lt;/span&gt;&lt;/b&gt;&lt;/p&gt;&lt;ol start=&quot;1&quot; style=&quot;margin: 16px 0px; padding-left: 18px; color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Roboto, Oxygen, Ubuntu, Cantarell, &amp;quot;Open Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;li&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;Прием заявки в отделении:&lt;/span&gt;&amp;nbsp;Клиент обращается в отделение банка. Сотрудник фронт-офиса регистрирует заявку на кредит&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;в АБС&lt;/span&gt;&amp;nbsp;(основной учетной системе).&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;Автоматическая передача в конвейер:&lt;/span&gt;&amp;nbsp;Раз в сутки (&lt;span style=&quot;font-weight: 600;&quot;&gt;пакетная выгрузка&lt;/span&gt;) все новые заявки из АБС автоматически передаются в специализированную систему —&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;«Кредитный конвейер»&lt;/span&gt;&amp;nbsp;(на базе BPM Camunda), где с ними работают сотрудники бэк-офиса по кредитам.&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;Скоринг и проверка:&lt;/span&gt;&amp;nbsp;Для каждой заявки в «Кредитном конвейере»:&lt;/p&gt;&lt;ul style=&quot;margin: 4px 0px 0px; padding-left: 18px;&quot;&gt;&lt;li&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;В реальном времени&lt;/span&gt;&amp;nbsp;через&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;REST API&lt;/span&gt;&amp;nbsp;вызывается&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;Система кредитного скоринга&lt;/span&gt;&amp;nbsp;(на Python/ML).&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;Система скоринга мгновенно запрашивает данные о клиенте&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;из Бюро кредитных историй (БКИ)&lt;/span&gt;&amp;nbsp;через внешний&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;REST API&lt;/span&gt;&amp;nbsp;и анализирует внутреннюю историю из банка.&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;Скоринг.&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;Вердикт (оценка риска) возвращается в «Кредитный конвейер».&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;Принятие решения:&lt;/span&gt;&amp;nbsp;Сотрудник кредитного бэк-офиса в интерфейсе «Кредитного конвейера» видит результаты скоринга и все данные по заявке, на основе чего принимает окончательное решение (одобрить/отклонить).&lt;/p&gt;&lt;/li&gt;&lt;li style=&quot;margin-top: 6px;&quot;&gt;&lt;p class=&quot;ds-markdown-paragraph&quot; style=&quot;margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;&quot;&gt;&lt;span style=&quot;font-weight: 600;&quot;&gt;Финализация и учет:&lt;/span&gt;&amp;nbsp;Одобренные заявки с данными договора раз в сутки (&lt;span style=&quot;font-weight: 600;&quot;&gt;пакетная выгрузка&lt;/span&gt;) передаются обратно в&amp;nbsp;&lt;span style=&quot;font-weight: 600;&quot;&gt;АБС&lt;/span&gt;, где проводятся финальные операции — зачисление денежных средств на счет клиента и учет договора.&lt;/p&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+          <mxGeometry height="400" width="1250" x="350" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
